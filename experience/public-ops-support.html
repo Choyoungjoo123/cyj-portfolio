@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공공기관 고객사 운영 환경 지원 - 실무 사례 상세</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Youngjoo<span>.dev</span></a>
+      <nav class="nav">
+        <ul>
+          <li><a href="aifrica.html#cases"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 상세 타이틀 섹션 -->
+  <section class="detail-header">
+    <div class="container">
+      <span class="case-kicker">수습기간 · 실무 사례</span>
+      <div class="title-row">
+        <h1>공공기관 고객사 운영 환경 지원</h1>
+        <span class="status-badge ongoing"><i class="fas fa-spinner"></i> 진행 중</span>
+      </div>
+      <p class="case-lead">대규모 GPU 폐쇄망 운영 환경에서 설치 이후의 검증·반입·교육·문서화 지원</p>
+      <div class="meta-info">
+        <span><i class="fas fa-calendar-alt"></i> 2026.11 말 ~ 진행 중</span>
+        <span><i class="fas fa-user"></i> 보조 (선임 엔지니어 지원)</span>
+        <span><i class="fas fa-building"></i> 에이프리카 (AIFRICA) · 수습기간</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 본문 내용 -->
+  <section class="detail-body">
+    <div class="container">
+
+      <!-- 한 줄 요약 -->
+      <div class="content-block summary-block">
+        <h3><i class="fas fa-bullhorn"></i> 한 줄 요약</h3>
+        <p>대규모 GPU 폐쇄망 운영 환경에 선임 엔지니어와 함께 투입되어, 설치 이후의 검증·애플리케이션 반입·사용자 교육·결과 문서화를 맡았습니다.</p>
+      </div>
+
+      <!-- 역할 구분 -->
+      <div class="content-block">
+        <h3><i class="fas fa-people-arrows"></i> 역할 구분</h3>
+        <div class="role-split">
+          <div class="role-card senior">
+            <h4><i class="fas fa-user-tie"></i> 선임 엔지니어가 한 일</h4>
+            <ul>
+              <li>Kubernetes, Harbor, MinIO, 외부 스토리지 연동, Nexus 등 기본 인프라 구축</li>
+              <li>자사 솔루션(AI 플랫폼, AI 에이전트 스튜디오, 가드레일, SSO 등) 설치 완료</li>
+            </ul>
+          </div>
+          <div class="role-card mine">
+            <h4><i class="fas fa-user-check"></i> 내가 한 일</h4>
+            <ul>
+              <li>설치 이후의 테스트·반입·교육·문서화·리소스 조사</li>
+              <li>세부 내용은 아래 "한 일" 참고</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배경 -->
+      <div class="content-block">
+        <h3><i class="fas fa-bullseye"></i> 배경</h3>
+        <ul class="check-list">
+          <li>고객사 운영 환경은 인터넷이 차단된 폐쇄망입니다.</li>
+          <li>솔루션 설치가 끝난 뒤 테스트, 버그 확인, 패치 단계에서 지원 인력이 필요했습니다.</li>
+          <li>실제 운영 규모의 환경을 경험하는 것도 투입 목적이었습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 한 일 -->
+      <div class="content-block">
+        <h3><i class="fas fa-user-check"></i> 한 일</h3>
+        <ul class="check-list">
+          <li><strong>기능 테스트:</strong> 새 버전 인스톨러로 솔루션 기능 테스트 (데이터 파이프라인 기능 포함)</li>
+          <li><strong>애플리케이션 반입:</strong> 타 개발팀의 SSO 테스트 프로그램을 폐쇄망 클러스터에 반입하고 배포</li>
+          <li><strong>사용자 교육:</strong> 고객사 담당자 대상 솔루션 교육 진행 (2026.11.30, 워크스페이스·모델 관리·모델 배포)</li>
+          <li><strong>설치결과서 작성:</strong> 기존 개발 서버 결과서를 참고해 운영 서버 기준으로 현행화, 서버·UI 증적 수집</li>
+          <li><strong>GPU 리소스 점유 현황 조사:</strong> 전체 GPU 16장 중 플랫폼 할당분이 충분한지 판단하기 위해 구성 요소별(플랫폼 / 게이트웨이 / 에이전트 스튜디오) 점유 현황을 정리해 증설 요청 근거 마련</li>
+          <!-- 지식관리 및 추가 기능 관련 업무: 세부 내용 채워 넣기 -->
+        </ul>
+
+        <!-- 증적: 교육 자료 표지/목차 -->
+        <!-- 증적: 설치결과서 목차 (고객 정보 제거) -->
+        <!-- 증적: GPU 리소스 점유 현황표 (수치만, 호스트명 제거) -->
+        <!-- 이미지 넣는 법: <img src="../images/파일명.png" alt="설명" class="diagram-img"><p class="diagram-caption">캡션</p> -->
+      </div>
+
+      <!-- 문제와 해결 -->
+      <div class="content-block">
+        <h3><i class="fas fa-lightbulb"></i> 문제와 해결</h3>
+        <div class="decision-item">
+          <h4>폐쇄망이라 외부에서 복사·붙여넣기가 불가능</h4>
+          <p>명령어와 설정을 직접 타이핑하며 작업했고, 그만큼 사전 준비와 절차 정리를 꼼꼼히 했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 배운 점 -->
+      <div class="content-block learned-block">
+        <h3><i class="fas fa-seedling"></i> 배운 점</h3>
+        <ul class="check-list">
+          <li>실제 운영 규모(대규모 GPU, 폐쇄망, 외부 스토리지 연동)의 구성을 직접 보며, 테스트 환경과 운영 환경의 차이를 이해했습니다.</li>
+          <li>고객 대상 교육을 진행하면서, 기능을 "어떻게 쓰는지"보다 "왜 이렇게 동작하는지"를 설명할 수 있어야 한다는 것을 느꼈습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 기술 키워드 -->
+      <div class="content-block">
+        <h3><i class="fas fa-tags"></i> 기술 키워드</h3>
+        <div>
+          <span class="tech-badge">Air-gapped</span>
+          <span class="tech-badge">Kubernetes</span>
+          <span class="tech-badge">GPU</span>
+          <span class="tech-badge">SSO</span>
+          <span class="tech-badge">Technical Training</span>
+          <span class="tech-badge">Documentation</span>
+        </div>
+      </div>
+
+      <div class="back-link-wrap">
+        <a href="aifrica.html#cases" class="btn primary-btn"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Choyoungjoo. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고객사 Harbor 신설 및 이미지 이전 - 실무 사례 상세</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Youngjoo<span>.dev</span></a>
+      <nav class="nav">
+        <ul>
+          <li><a href="aifrica.html#cases"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 상세 타이틀 섹션 -->
+  <section class="detail-header">
+    <div class="container">
+      <span class="case-kicker">수습기간 · 실무 사례</span>
+      <div class="title-row">
+        <h1>고객사 Harbor 신설 및 이미지 이전</h1>
+        <span class="status-badge done"><i class="fas fa-check"></i> 완료</span>
+      </div>
+      <p class="case-lead">운영 중인 서비스를 멈추지 않고 고객사 내부에 컨테이너 이미지 저장소를 새로 구축</p>
+      <div class="meta-info">
+        <span><i class="fas fa-calendar-alt"></i> 2026.11.17 ~ 11.19</span>
+        <span><i class="fas fa-user"></i> 담당자 (작업 방향은 선임과 협의·승인 후 진행)</span>
+        <span><i class="fas fa-building"></i> 에이프리카 (AIFRICA) · 수습기간</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 본문 내용 -->
+  <section class="detail-body">
+    <div class="container">
+
+      <!-- 한 줄 요약 -->
+      <div class="content-block summary-block">
+        <h3><i class="fas fa-bullhorn"></i> 한 줄 요약</h3>
+        <p>운영 중인 고객사 서비스를 멈추지 않고, 고객사 내부에 새 컨테이너 이미지 저장소(Harbor)를 구축해 이미지 공급 경로를 전환했습니다.</p>
+      </div>
+
+      <!-- 배경 -->
+      <div class="content-block">
+        <h3><i class="fas fa-bullseye"></i> 배경</h3>
+        <ul class="check-list">
+          <li>고객사 클러스터가 회사 개발 서버의 Harbor에서 이미지를 받아 쓰고 있었습니다.</li>
+          <li>보안 정책 변경으로 회사 Harbor에 회사 IP 외부에서 접근할 수 없게 되었습니다.</li>
+          <li>이대로면 고객사에서 파드가 재시작될 때 이미지를 받지 못해 서비스가 뜨지 않을 위험이 있었습니다.</li>
+          <li>그래서 고객사 서버 내부에 새 Harbor를 만들고, 이미지를 그쪽에서 받도록 바꾸는 작업이 필요했습니다.</li>
+        </ul>
+
+        <div class="sub-title">작업 원칙</div>
+        <div class="spec-grid">
+          <div class="spec-card">
+            <h4>파드 재시작 금지</h4>
+            <p>현재 돌고 있는 서비스는 절대 건드리지 않는다</p>
+          </div>
+          <div class="spec-card">
+            <h4>무중단 설정 변경</h4>
+            <p>설정 변경은 재시작이 일어나지 않는 범위에서만 진행</p>
+          </div>
+          <div class="spec-card">
+            <h4>테스트 분리</h4>
+            <p>테스트는 운영 파드가 아니라 별도 테스트 리소스로 진행</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 한 일 -->
+      <div class="content-block">
+        <h3><i class="fas fa-user-check"></i> 한 일</h3>
+        <ul class="check-list">
+          <li><strong>고객사 환경 조사:</strong> 기존 Harbor 3개의 용도 구분, 클러스터별 이미지 출처 파악, 저장 공간(NFS) 확인</li>
+          <li><strong>이미지 적재:</strong> 사내 테스트 서버에 Harbor를 새로 띄워 필요한 이미지를 복제(레플리케이션)하고 불필요한 이미지 정리</li>
+          <li><strong>반입:</strong> 정리한 Harbor를 통째로 압축해 고객사 서버로 반입</li>
+          <li><strong>인증서:</strong> 사설 인증서(CA·서버 인증서) 발급 및 필요한 노드에만 배포</li>
+          <li><strong>공급 경로 전환:</strong> 이미지 주소는 그대로 두고, 노드의 컨테이너 런타임 미러 설정으로 새 Harbor에서 받도록 전환 (워크로드 yaml 수정 없음)</li>
+          <li><strong>검증:</strong> 테스트 리소스로 새 이미지 pull 동작 확인 후 완료 보고</li>
+          <li><strong>정리:</strong> 작업 후 테스트 서버 정리 (임시 방화벽 예외 삭제, 임시 Harbor 중지)</li>
+        </ul>
+
+        <!-- 증적: 작업 계획서 -->
+        <!-- 증적: Harbor 프로젝트/이미지 목록 화면 (주소 마스킹) -->
+        <!-- 증적: 테스트 리소스 이미지 pull 성공 화면 -->
+        <!-- 이미지 넣는 법: <img src="../images/파일명.png" alt="설명" class="diagram-img"><p class="diagram-caption">캡션</p> -->
+      </div>
+
+      <!-- 문제와 해결 -->
+      <div class="content-block">
+        <h3><i class="fas fa-lightbulb"></i> 문제와 해결</h3>
+
+        <div class="decision-item">
+          <h4>① 계획한 반입 방식이 네트워크 제약에 맞지 않음</h4>
+          <p>처음 계획한 방식(고객사 서버에서 바로 레플리케이션)은 네트워크 제약으로 맞지 않았습니다. 선임과 상의해 "테스트 서버에서 적재 → 압축 반출 → 고객사 반입" 방식으로 바꿨고, 이미 만든 고객사 쪽 Harbor는 흔적 없이 삭제한 뒤 처음부터 다시 진행했습니다.</p>
+        </div>
+
+        <div class="decision-item">
+          <h4>② 일부 이미지가 다른 레지스트리 주소를 사용</h4>
+          <p>워크로드를 수정하면 파드가 재시작되므로, 노드 미러 방식으로 이미지 주소는 그대로 유지하고 실제 pull만 새 Harbor로 가도록 했습니다.</p>
+        </div>
+      </div>
+
+      <!-- 배운 점 -->
+      <div class="content-block learned-block">
+        <h3><i class="fas fa-seedling"></i> 배운 점</h3>
+        <ul class="check-list">
+          <li>운영 환경 작업은 "무엇을 바꾸느냐"보다 "무엇이 재시작되느냐"를 먼저 확인해야 합니다.</li>
+          <li>제 판단으로 결정하기 어려운 부분(인증서 방식, 데이터 위치)은 근거를 정리해 선임에게 확인받고 진행했습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 기술 키워드 -->
+      <div class="content-block">
+        <h3><i class="fas fa-tags"></i> 기술 키워드</h3>
+        <div>
+          <span class="tech-badge">Harbor</span>
+          <span class="tech-badge">Docker Compose</span>
+          <span class="tech-badge">Container Registry</span>
+          <span class="tech-badge">Replication</span>
+          <span class="tech-badge">Private CA</span>
+          <span class="tech-badge">containerd mirror</span>
+          <span class="tech-badge">NFS</span>
+          <span class="tech-badge">Kubernetes</span>
+        </div>
+      </div>
+
+      <div class="back-link-wrap">
+        <a href="aifrica.html#cases" class="btn primary-btn"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Choyoungjoo. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

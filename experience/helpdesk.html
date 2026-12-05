@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고객사 기술지원 (Help Desk) - 실무 사례 상세</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="case.css" />
+  <style>
+    .hd-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hd-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hd-filter {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hd-filter.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .hd-count {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .hd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .hd-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #bfdbfe;
+      white-space: nowrap;
+    }
+    .hd-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      line-height: 1.6;
+      vertical-align: top;
+    }
+    .hd-table td.hd-date {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .hd-type {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .hd-result {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .hd-result.done { background: #dcfce7; color: #15803d; }
+    .hd-result.ongoing { background: #fef3c7; color: #b45309; }
+    .hd-result.handover { background: #f1f5f9; color: #475569; }
+    .hd-result.empty { color: #94a3b8; }
+    .hd-empty {
+      text-align: center;
+      color: #94a3b8;
+      padding: 20px;
+    }
+
+    /* 모바일: 표를 카드 형태로 */
+    @media (max-width: 680px) {
+      .hd-table thead { display: none; }
+      .hd-table, .hd-table tbody, .hd-table tr, .hd-table td { display: block; width: 100%; }
+      .hd-table tr {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        background: #f8fafc;
+      }
+      .hd-table td {
+        border: none;
+        padding: 4px 0;
+        display: flex;
+        gap: 10px;
+      }
+      .hd-table td::before {
+        content: attr(data-label);
+        flex: 0 0 64px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Youngjoo<span>.dev</span></a>
+      <nav class="nav">
+        <ul>
+          <li><a href="aifrica.html#cases"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 상세 타이틀 섹션 -->
+  <section class="detail-header">
+    <div class="container">
+      <span class="case-kicker">수습기간 · 실무 사례</span>
+      <div class="title-row">
+        <h1>고객사 기술지원 (Help Desk)</h1>
+        <span class="status-badge ongoing"><i class="fas fa-spinner"></i> 진행 중</span>
+      </div>
+      <p class="case-lead">고객사 기술지원 요청과 조치 내용을 날짜별로 누적 기록합니다</p>
+      <div class="meta-info">
+        <span><i class="fas fa-calendar-alt"></i> 2026.11 ~ 진행 중</span>
+        <span><i class="fas fa-list"></i> 기록 <strong id="hd-total">0</strong>건</span>
+        <span><i class="fas fa-building"></i> 에이프리카 (AIFRICA) · 수습기간</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 본문 내용 -->
+  <section class="detail-body">
+    <div class="container">
+
+      <!-- 기술지원 기록 (데이터: ../data/helpdesk.js) -->
+      <div class="content-block">
+        <h3><i class="fas fa-headset"></i> 기술지원 기록</h3>
+        <div class="hd-toolbar">
+          <div class="hd-filters" id="hd-filters" aria-label="요청 유형 필터"></div>
+          <span class="hd-count" id="hd-count"></span>
+        </div>
+        <table class="hd-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>고객 유형</th>
+              <th>요청 유형</th>
+              <th>내용</th>
+              <th>조치</th>
+              <th>결과</th>
+            </tr>
+          </thead>
+          <tbody id="hd-body"></tbody>
+        </table>
+
+        <!-- 증적: 작업 전 안내 메일 (고객 정보 마스킹) -->
+        <!-- 증적: 작업 후 확인 화면 -->
+        <!-- 이미지 넣는 법: <img src="../images/파일명.png" alt="설명" class="diagram-img"><p class="diagram-caption">캡션</p> -->
+      </div>
+
+      <!-- 배운 점 -->
+      <div class="content-block learned-block">
+        <h3><i class="fas fa-seedling"></i> 배운 점</h3>
+        <ul class="check-list">
+          <li>패치 전에는 대상 버전이 요구하는 DB 종류·버전을 먼저 확인해야 합니다. (호환되지 않는 DB에서 마이그레이션 오류를 겪었습니다)</li>
+          <li>버전 업그레이드 시 새로 필요한 리소스(예: 서비스어카운트)가 있는지 사전 체크 항목으로 관리해야 합니다.</li>
+          <li>작업 전후로 고객 담당자에게 일정·영향 범위·결과를 안내합니다.</li>
+        </ul>
+      </div>
+
+      <div class="back-link-wrap">
+        <a href="aifrica.html#cases" class="btn primary-btn"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Choyoungjoo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../data/helpdesk.js"></script>
+  <script>
+    (function () {
+      var rows = (window.HELPDESK || []).filter(function (r) { return r && r.date; });
+      // 날짜 최신순 (YYYY.MM.DD 문자열 비교)
+      rows.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+      var body = document.getElementById('hd-body');
+      var filters = document.getElementById('hd-filters');
+      var count = document.getElementById('hd-count');
+      document.getElementById('hd-total').textContent = rows.length;
+
+      var resultClass = { '완료': 'done', '진행 중': 'ongoing', '이관': 'handover' };
+      var columns = [
+        ['date', '날짜'], ['customer', '고객 유형'], ['type', '요청 유형'],
+        ['content', '내용'], ['action', '조치'], ['result', '결과']
+      ];
+
+      function cell(row, key, label) {
+        var td = document.createElement('td');
+        td.setAttribute('data-label', label);
+        var value = row[key] || '';
+        if (key === 'type') {
+          var t = document.createElement('span');
+          t.className = 'hd-type';
+          t.textContent = value;
+          td.appendChild(t);
+        } else if (key === 'result') {
+          var s = document.createElement('span');
+          s.className = 'hd-result ' + (resultClass[value] || 'empty');
+          s.textContent = value || '—';
+          td.appendChild(s);
+        } else {
+          td.textContent = value;
+          if (key === 'date') td.className = 'hd-date';
+        }
+        return td;
+      }
+
+      function render(type) {
+        body.innerHTML = '';
+        var shown = rows.filter(function (r) { return type === '전체' || r.type === type; });
+        shown.forEach(function (r) {
+          var tr = document.createElement('tr');
+          columns.forEach(function (c) { tr.appendChild(cell(r, c[0], c[1])); });
+          body.appendChild(tr);
+        });
+        if (!shown.length) {
+          var tr = document.createElement('tr');
+          var td = document.createElement('td');
+          td.colSpan = columns.length;
+          td.className = 'hd-empty';
+          td.textContent = '기록이 없습니다.';
+          tr.appendChild(td);
+          body.appendChild(tr);
+        }
+        count.textContent = shown.length + '건 표시';
+        Array.prototype.forEach.call(filters.children, function (b) {
+          b.classList.toggle('active', b.getAttribute('data-type') === type);
+        });
+      }
+
+      var types = ['전체'];
+      rows.forEach(function (r) { if (r.type && types.indexOf(r.type) === -1) types.push(r.type); });
+      types.forEach(function (t) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hd-filter';
+        btn.setAttribute('data-type', t);
+        btn.textContent = t;
+        btn.addEventListener('click', function () { render(t); });
+        filters.appendChild(btn);
+      });
+
+      render('전체');
+    })();
+  </script>
+
+</body>
+</html>

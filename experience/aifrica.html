@@ -173,6 +173,32 @@
     .case-link:hover {
       text-decoration: underline;
     }
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .case-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .case-status.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .case-status.ongoing {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .case-role {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
     .case-card-empty {
       background: #f8fafc;
       border: 1px dashed #cbd5e1;
@@ -274,12 +300,76 @@
           <div class="case-card">
             <div class="case-card-header">
               <h4>사례 1. KT Cloud 마켓플레이스 PoC</h4>
-              <span class="case-date">2026.10.14 ~ 10.27</span>
+              <div class="case-meta">
+                <span class="case-date">2026.10.14 ~ 10.27</span>
+                <span class="case-status done">완료</span>
+              </div>
             </div>
+            <div class="case-role">역할: 단독 수행</div>
             <p>
               자사 AI 플랫폼(MLOps) 솔루션이 국내 클라우드 사업자 환경에서 동작하는지 검증하는 PoC를 단독으로 수행하고 결과를 보고했습니다. 이 결과가 해당 클라우드 마켓플레이스 상품 등록으로 이어졌습니다.
             </p>
             <a href="kt-cloud-poc.html" class="case-link">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="case-card">
+            <div class="case-card-header">
+              <h4>사례 2. 고객사 Harbor 신설 및 이미지 이전</h4>
+              <div class="case-meta">
+                <span class="case-date">2026.11.17 ~ 11.19</span>
+                <span class="case-status done">완료</span>
+              </div>
+            </div>
+            <div class="case-role">역할: 담당자 (작업 방향은 선임과 협의·승인 후 진행)</div>
+            <p>
+              운영 중인 고객사 서비스를 멈추지 않고, 고객사 내부에 새 컨테이너 이미지 저장소(Harbor)를 구축해 이미지 공급 경로를 전환했습니다.
+            </p>
+            <a href="harbor-migration.html" class="case-link">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="case-card">
+            <div class="case-card-header">
+              <h4>사례 3. 스토리지 호환성 테스트 (협력사 현장)</h4>
+              <div class="case-meta">
+                <span class="case-date">2026.11.02 ~ 11.05</span>
+                <span class="case-status done">완료</span>
+              </div>
+            </div>
+            <div class="case-role">역할: Kubernetes 구축 담당 · 호환성 테스트는 개발자와 함께</div>
+            <p>
+              Ceph 스토리지를 기본으로 쓰는 자사 AI 플랫폼이 외부 엔터프라이즈 스토리지에서도 동작하는지 확인하기 위해, 협력사 장비에 Kubernetes를 오프라인으로 구축하고 호환성 테스트를 지원했습니다.
+            </p>
+            <a href="storage-compat-test.html" class="case-link">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="case-card">
+            <div class="case-card-header">
+              <h4>사례 4. 공공기관 고객사 운영 환경 지원</h4>
+              <div class="case-meta">
+                <span class="case-date">2026.11 말 ~</span>
+                <span class="case-status ongoing">진행 중</span>
+              </div>
+            </div>
+            <div class="case-role">역할: 보조 (선임 엔지니어 지원)</div>
+            <p>
+              대규모 GPU 폐쇄망 운영 환경에 선임 엔지니어와 함께 투입되어, 설치 이후의 검증·애플리케이션 반입·사용자 교육·결과 문서화를 맡았습니다.
+            </p>
+            <a href="public-ops-support.html" class="case-link">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="case-card">
+            <div class="case-card-header">
+              <h4>사례 5. 고객사 기술지원 (Help Desk)</h4>
+              <div class="case-meta">
+                <span class="case-date">2026.11 ~</span>
+                <span class="case-status ongoing">진행 중</span>
+              </div>
+            </div>
+            <div class="case-role">누적 기록</div>
+            <p>
+              패치, 인증서 갱신, 장애 문의, 서비스 종료 등 고객사 기술지원 요청과 조치 내용을 날짜별로 기록합니다.
+            </p>
+            <a href="helpdesk.html" class="case-link">기록 보기 <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
 

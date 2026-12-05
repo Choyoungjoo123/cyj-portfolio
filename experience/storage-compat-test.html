@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스토리지 호환성 테스트 (협력사 현장) - 실무 사례 상세</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="case.css" />
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">Youngjoo<span>.dev</span></a>
+      <nav class="nav">
+        <ul>
+          <li><a href="aifrica.html#cases"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 상세 타이틀 섹션 -->
+  <section class="detail-header">
+    <div class="container">
+      <span class="case-kicker">수습기간 · 실무 사례</span>
+      <div class="title-row">
+        <h1>스토리지 호환성 테스트 (협력사 현장)</h1>
+        <!-- 테스트 결과 확인 후 기입 -->
+        <span class="status-badge done"><i class="fas fa-check"></i> 완료</span>
+      </div>
+      <p class="case-lead">협력사 장비에 Kubernetes를 오프라인으로 구축하고 외부 엔터프라이즈 스토리지 호환성 테스트를 지원</p>
+      <div class="meta-info">
+        <span><i class="fas fa-calendar-alt"></i> 2026.11.02 ~ 11.05</span>
+        <span><i class="fas fa-user"></i> 인프라(Kubernetes) 구축 담당 · 호환성 테스트는 개발자와 함께 진행</span>
+        <span><i class="fas fa-building"></i> 에이프리카 (AIFRICA) · 수습기간</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 본문 내용 -->
+  <section class="detail-body">
+    <div class="container">
+
+      <!-- 한 줄 요약 -->
+      <div class="content-block summary-block">
+        <h3><i class="fas fa-bullhorn"></i> 한 줄 요약</h3>
+        <p>Ceph 스토리지를 기본으로 쓰는 자사 AI 플랫폼이 외부 엔터프라이즈 스토리지(IBM)에서도 동작하는지 확인하기 위해, 협력사 장비에 Kubernetes를 오프라인으로 구축하고 호환성 테스트를 지원했습니다.</p>
+      </div>
+
+      <!-- 배경 -->
+      <div class="content-block">
+        <h3><i class="fas fa-bullseye"></i> 배경</h3>
+        <ul class="check-list">
+          <li>자사 솔루션은 Ceph를 기본 스토리지로 사용합니다. (오브젝트·블록·파일시스템)</li>
+          <li>고객사가 Ceph 대신 기존에 쓰던 엔터프라이즈 스토리지를 쓰고 싶어 하는 경우가 있어, 호환성 확인이 필요했습니다.</li>
+          <li>특히 해당 스토리지가 블록 스토리지를 지원하지 않는다는 이야기가 있어, 블록 스토리지가 필요한 구성 요소가 동작하는지 확인해야 했습니다.</li>
+        </ul>
+
+        <div class="sub-title">환경</div>
+        <div class="spec-grid">
+          <div class="spec-card">
+            <h4>장비</h4>
+            <p>하드웨어 협력사가 테스트용으로 제공한 엔터프라이즈 스토리지 + CPU 서버 1대</p>
+          </div>
+          <div class="spec-card">
+            <h4>OS · 네트워크</h4>
+            <p>RHEL 9.4<br>인터넷이 되지 않는 내부망</p>
+          </div>
+          <div class="spec-card">
+            <h4>클러스터</h4>
+            <p>단일 노드 (master + worker 겸용)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 한 일 -->
+      <div class="content-block">
+        <h3><i class="fas fa-user-check"></i> 한 일</h3>
+        <ul class="check-list">
+          <li><strong>오프라인 Kubernetes 구축:</strong> 현장에서 원격 접속이 안 될 수 있어, 필요한 설치 파일을 미리 준비해 오프라인으로 구축</li>
+          <li><strong>호환성 확인:</strong> 개발자와 함께 블록 스토리지를 사용하는 벡터DB 구성 요소(Qdrant, pgvector, Weaviate StatefulSet)가 해당 스토리지 위에서 정상 동작하는지 확인</li>
+        </ul>
+
+        <!-- 증적: 노드 Ready 상태 화면 -->
+        <!-- 증적: StorageClass / PVC Bound 화면 -->
+        <!-- 증적: 벡터DB 파드 Running 화면 -->
+        <!-- 이미지 넣는 법: <img src="../images/파일명.png" alt="설명" class="diagram-img"><p class="diagram-caption">캡션</p> -->
+      </div>
+
+      <!-- 테스트 결과 -->
+      <div class="content-block">
+        <h3><i class="fas fa-clipboard-check"></i> 테스트 결과</h3>
+        <!-- 결과 확인 후 기입: 동작 여부, 제약 사항 -->
+        <p class="pending-note">결과 정리 중입니다.</p>
+      </div>
+
+      <!-- 배운 점 -->
+      <div class="content-block learned-block">
+        <h3><i class="fas fa-seedling"></i> 배운 점</h3>
+        <ul class="check-list">
+          <li>같은 솔루션이라도 스토리지 백엔드가 바뀌면 어떤 구성 요소가 영향을 받는지(블록 / 파일 / 오브젝트) 구분해서 봐야 합니다.</li>
+          <li>현장 작업은 네트워크 조건을 장담할 수 없어서, 오프라인 설치 준비가 기본이라는 것을 경험했습니다.</li>
+        </ul>
+      </div>
+
+      <!-- 기술 키워드 -->
+      <div class="content-block">
+        <h3><i class="fas fa-tags"></i> 기술 키워드</h3>
+        <div>
+          <span class="tech-badge">Kubernetes</span>
+          <span class="tech-badge">Offline Install</span>
+          <span class="tech-badge">RHEL</span>
+          <span class="tech-badge">Enterprise Storage</span>
+          <span class="tech-badge">Ceph</span>
+          <span class="tech-badge">StatefulSet</span>
+          <span class="tech-badge">Vector DB</span>
+          <span class="tech-badge">Compatibility Test</span>
+        </div>
+      </div>
+
+      <div class="back-link-wrap">
+        <a href="aifrica.html#cases" class="btn primary-btn"><i class="fas fa-arrow-left"></i> 실무 경험 사례로 돌아가기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p>&copy; 2026 Choyoungjoo. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
